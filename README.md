@@ -161,5 +161,5 @@ Please report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
 ## Licence and trademarks
 
 Apache License 2.0 -- see [LICENSE](LICENSE) and [NOTICE](NOTICE). Copyright 2026 OneTime
-Verify, Inc. "OneTime", "OneTime Verify" and the OneTime logos are trademarks of OneTime
-Verify, Inc.; the licence does not grant permission to use them.
+Verify, Inc. "OneTime", "OneTime Verify", "OneTime Verified" and the OneTime logos are
+trademarks of OneTime Verify, Inc.; the licence does not grant permission to use them.

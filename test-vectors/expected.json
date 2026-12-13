@@ -1,0 +1,1122 @@
+{
+  "format": "onetime.test-vectors/1",
+  "warning": "TEST ONLY - NOT ONETIME. Every vector is signed with TEST-ONLY keys; verify with --trust test-vectors/trust (profile \"test\").",
+  "generator": "tools/generate_test_vectors.py",
+  "trust_directory": "trust",
+  "trust_files": [
+    "pq-trust-bundle.json",
+    "root-ca.pem",
+    "signer-expired.pem",
+    "signer.pem",
+    "trust.json"
+  ],
+  "verify_at": "2026-12-12T00:00:00Z",
+  "verify_at_note": "Valid vectors verify at any time from 2025-01-01T00:00:00Z to 2045-01-01T00:00:00Z (the test signer's validity). verify_at only matters where a vector sets it.",
+  "check_ids": [
+    "assertions.integrity",
+    "certificate.chain",
+    "certificate.validity",
+    "credentials.present",
+    "credentials.structure",
+    "device.attestation",
+    "identity.disclosure",
+    "input.format",
+    "media.integrity",
+    "signature.classical",
+    "signature.post_quantum",
+    "timestamp.trusted"
+  ],
+  "statuses_note": "expected_checks lists only the checks whose outcome is unambiguous; expected_not_pass lists checks that must not be PASS. Checks not listed depend on where the verifier stops.",
+  "vectors": [
+    {
+      "id": "valid-jpeg-v4",
+      "file": "media/valid/jpeg-v4.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "JPEG, provenance v4, signed by the pinned test signer and countersigned with the active ML-DSA-65 provenance key.",
+      "expected_verdict": "VERIFIED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "PASS",
+        "device.attestation": "NOT_AVAILABLE",
+        "timestamp.trusted": "NOT_AVAILABLE"
+      },
+      "verify_at": null,
+      "sha256": "sha256:1a59f752f804a11945780bf522bff745431667330a6f0afe1dae1929b1b60e21",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "VALID",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "valid-jpeg-v5-identity-included",
+      "file": "media/valid/jpeg-v5-identity-included.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "JPEG, provenance v5: the claim states INCLUDED and the identity assertion carries one (synthetic) linked account with identity_count 1.",
+      "expected_verdict": "VERIFIED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "PASS",
+        "device.attestation": "NOT_AVAILABLE",
+        "timestamp.trusted": "NOT_AVAILABLE",
+        "identity.disclosure": "PASS"
+      },
+      "verify_at": null,
+      "sha256": "sha256:696f3194990cb2af484143bcbac8090f39498d87a9cdca78b3c9b1464ff775bd",
+      "bytes": 36581,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "VALID",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "valid-jpeg-v5-identity-omitted",
+      "file": "media/valid/jpeg-v5-identity-omitted.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "JPEG, provenance v5: the claim states OMITTED_BY_USER_SETTING and the identity assertion carries no account and no identity count.",
+      "expected_verdict": "VERIFIED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "PASS",
+        "device.attestation": "NOT_AVAILABLE",
+        "timestamp.trusted": "NOT_AVAILABLE",
+        "identity.disclosure": "PASS"
+      },
+      "verify_at": null,
+      "sha256": "sha256:1c99750cdecb35ea1abdc0aeb3068a36f6a2ced620889d49a64ad0ff8385903a",
+      "bytes": 36205,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "VALID",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "valid-mp4-v4",
+      "file": "media/valid/mp4-v4.mp4",
+      "kind": "media",
+      "media_type": "video/mp4",
+      "description": "Non-fragmented MP4 (Motion-JPEG frames, moov after mdat, the C2PA uuid box right after ftyp), provenance v4, c2pa.hash.bmff.v3 with one 4 MiB Merkle leaf.",
+      "expected_verdict": "VERIFIED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "PASS",
+        "device.attestation": "NOT_AVAILABLE",
+        "timestamp.trusted": "NOT_AVAILABLE"
+      },
+      "verify_at": null,
+      "sha256": "sha256:837130cd3e724bc6344a88f989fcb745ac35d2e1969cb0ab6549e6857075347f",
+      "bytes": 53882,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.bmffHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "VALID",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "valid-jpeg-v4-standby-key",
+      "file": "media/valid/jpeg-v4-standby-key.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "JPEG, provenance v4, declaring and countersigned with the STANDBY provenance key (pre-pinned successor): must verify.",
+      "expected_verdict": "VERIFIED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "PASS",
+        "device.attestation": "NOT_AVAILABLE",
+        "timestamp.trusted": "NOT_AVAILABLE"
+      },
+      "verify_at": null,
+      "sha256": "sha256:17841288ec358f98d3f5533df22f8ebd8c276335f39f659aa3d182c72dbe713f",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "VALID",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-image-byte-changed",
+      "file": "media/invalid/jpeg-image-byte-changed.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "valid-jpeg-v4 with one byte of entropy-coded image data changed.",
+      "expected_verdict": "ALTERED_OR_DAMAGED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "FAIL"
+      },
+      "verify_at": null,
+      "sha256": "sha256:28d992d5e13daebbb9ced78bcb54a5f45df7a3c498247c0a33d600677cbb7613",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Invalid",
+          "failure_codes": [
+            "assertion.dataHash.mismatch"
+          ],
+          "success_codes": [
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "VALID",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "mp4-mdat-byte-changed",
+      "file": "media/invalid/mp4-mdat-byte-changed.mp4",
+      "kind": "media",
+      "media_type": "video/mp4",
+      "description": "valid-mp4-v4 with one byte inside mdat changed.",
+      "expected_verdict": "ALTERED_OR_DAMAGED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "FAIL"
+      },
+      "verify_at": null,
+      "sha256": "sha256:0183bc66c2627b544f33c7f56ec33a275c6310f899331174e5182af10aca5780",
+      "bytes": 53882,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Invalid",
+          "failure_codes": [
+            "assertion.bmffHash.mismatch"
+          ],
+          "success_codes": [
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "VALID",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-assertion-byte-changed",
+      "file": "media/invalid/jpeg-assertion-byte-changed.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "valid-jpeg-v4 with one byte changed inside the com.onetime.provenance assertion (policy_version \"test-policy-v1\" -> \"test-policy-v2\"; the CBOR stays well formed).",
+      "expected_verdict": "ALTERED_OR_DAMAGED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "assertions.integrity": "FAIL"
+      },
+      "verify_at": null,
+      "sha256": "sha256:7a60eec646785352acc7304eb807b3e4e8f11ded69a64cf2e366c87c27da36c6",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Invalid",
+          "failure_codes": [
+            "assertion.hashedURI.mismatch"
+          ],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "VALID",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-no-credentials",
+      "file": "media/invalid/jpeg-no-credentials.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "The same image with its manifest (APP11 segments) removed: byte-identical to the unsigned base image.",
+      "expected_verdict": "NO_CREDENTIALS",
+      "expected_checks": {
+        "input.format": "PASS"
+      },
+      "expected_not_pass": [
+        "credentials.present"
+      ],
+      "verify_at": null,
+      "sha256": "sha256:1d0a453b10f75611316983a1515db73c1fcd874b654c90fb9eda168acadb7222",
+      "bytes": 10322,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": null,
+          "reader_error": "_C2paManifestNotFound: ManifestNotFound: no JUMBF data found"
+        }
+      }
+    },
+    {
+      "id": "jpeg-v4-countersignature-removed",
+      "file": "media/invalid/jpeg-v4-countersignature-removed.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "valid-jpeg-v4 with the label-11 countersignature removed and the pad restored to the same length. Both ES256 and the hard binding still verify; the claim declares post-quantum protection required.",
+      "expected_verdict": "ALTERED_OR_DAMAGED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "FAIL"
+      },
+      "verify_at": null,
+      "post_quantum_reason": "MISSING",
+      "sha256": "sha256:5f2da03b22aea1f41414257c35011028b085414d7a1be2479181c92fcde3e7fb",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "MISSING",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-v4-countersignature-invalid",
+      "file": "media/invalid/jpeg-v4-countersignature-invalid.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "valid-jpeg-v4 with one bit of the ML-DSA-65 signature flipped.",
+      "expected_verdict": "ALTERED_OR_DAMAGED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "FAIL"
+      },
+      "verify_at": null,
+      "post_quantum_reason": "INVALID",
+      "sha256": "sha256:0a95e51532ac5f9f4cc32f9117a9eb2a3559e02ee6df5defe1c446c7c3b7d167",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "INVALID",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-v4-countersignature-untrusted-key",
+      "file": "media/invalid/jpeg-v4-countersignature-untrusted-key.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "Declares and is countersigned by an ML-DSA-65 key that is not in the bundle (what someone holding only the classical key could make).",
+      "expected_verdict": "INDETERMINATE",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "FAIL"
+      },
+      "verify_at": null,
+      "post_quantum_reason": "UNTRUSTED_KEY",
+      "sha256": "sha256:369aaf9a7a9f32da2ac4e883387cb681fcb6162b1f93b06bad0ee5222e583f75",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "UNTRUSTED_KEY",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-v4-countersignature-compromised-key",
+      "file": "media/invalid/jpeg-v4-countersignature-compromised-key.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "Declares and is countersigned by the provenance key the bundle marks compromised (compromised_at 2026-06-01T00:00:00Z).",
+      "expected_verdict": "INDETERMINATE",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "FAIL"
+      },
+      "verify_at": null,
+      "post_quantum_reason": "KEY_COMPROMISED",
+      "sha256": "sha256:b5c09f3dfabe766deab7645b931646f861728af7fed80110dcc64e63eac2baff",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "KEY_COMPROMISED",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-v4-countersignature-registration-key",
+      "file": "media/invalid/jpeg-v4-countersignature-registration-key.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "Declares and is countersigned by the bundle's REGISTRATION-purpose key, which never verifies media (purpose separation).",
+      "expected_verdict": "INDETERMINATE",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "FAIL"
+      },
+      "verify_at": null,
+      "post_quantum_reason": "UNTRUSTED_KEY",
+      "sha256": "sha256:8d331616e87b5fbac00665de79d914e8235105a4e8edf9b1563273c11e5cea2a",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "UNTRUSTED_KEY",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-v4-countersignature0-label12",
+      "file": "media/invalid/jpeg-v4-countersignature0-label12.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "valid-jpeg-v4 (its valid label-11 countersignature kept) plus an abbreviated countersignature under label 12 (a bare ML-DSA-65 signature bstr).",
+      "expected_verdict": "ALTERED_OR_DAMAGED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "FAIL"
+      },
+      "verify_at": null,
+      "post_quantum_reason": "MALFORMED",
+      "sha256": "sha256:7d89e903a82f3a200b68aa514e05f9f63318ec67c7c80a331b83712c37c3172a",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "MALFORMED",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-v4-two-countersignatures-array",
+      "file": "media/invalid/jpeg-v4-two-countersignatures-array.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "valid-jpeg-v4 whose label 11 holds an ARRAY of two COSE_Countersignatures, both valid signatures by the active key. Exactly one is required.",
+      "expected_verdict": "ALTERED_OR_DAMAGED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "FAIL"
+      },
+      "verify_at": null,
+      "post_quantum_reason": "MALFORMED",
+      "sha256": "sha256:838faaa77b81ed7d0e0dc4dd851b8af3cde854cb6a5476d44e55eb1297337cae",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "MALFORMED",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-v4-two-countersignatures-duplicate-label",
+      "file": "media/invalid/jpeg-v4-two-countersignatures-duplicate-label.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "valid-jpeg-v4 whose unprotected header has label 11 TWICE (two map entries with the same key, both its valid countersignature). A map with a duplicate key is not well-formed CBOR, so the claim signature cannot be read.",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS"
+      },
+      "expected_not_pass": [
+        "credentials.structure",
+        "signature.post_quantum"
+      ],
+      "verify_at": null,
+      "post_quantum_reason": "MALFORMED",
+      "notes": "c2pa-rs 0.91 refuses the whole store (Reader error, recorded in observed). A verifier that parses the claim signature itself must refuse the duplicate key, never pick one of the two entries.",
+      "sha256": "sha256:a2573ae7176a9dafd600f7e0b9fe2689b7fa91ce58b7b51672ee4ff2d696219b",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": null,
+          "reader_error": "_C2paSignature: Signature: could not generate a trusted time stamp"
+        }
+      }
+    },
+    {
+      "id": "jpeg-v4-kid-mismatch",
+      "file": "media/invalid/jpeg-v4-kid-mismatch.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "The claim declares the ACTIVE key's kid; the countersignature is a valid signature by the (trusted) STANDBY key.",
+      "expected_verdict": "ALTERED_OR_DAMAGED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "FAIL"
+      },
+      "verify_at": null,
+      "post_quantum_reason": "COMMITMENT_MISMATCH",
+      "sha256": "sha256:1ae19b5ac232308c214e9ed985c6f4f615012b88b3452821406b4d7602e97e2d",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "COMMITMENT_MISMATCH",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-other-root-signer",
+      "file": "media/invalid/jpeg-other-root-signer.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "A complete v4 file (active ML-DSA countersignature) whose ES256 signer chains to a root that is not in the trust directory.",
+      "expected_verdict": "OTHER_SIGNER",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "certificate.chain": "FAIL"
+      },
+      "verify_at": null,
+      "sha256": "sha256:6bef09591d0080dba9d73ee0087bf84dc1e8d9e95961b9e0520127d0d742d37c",
+      "bytes": 36110,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Valid",
+          "failure_codes": [
+            "signingCredential.untrusted"
+          ],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated"
+          ]
+        },
+        "post_quantum": "VALID",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-unpinned-signer",
+      "file": "media/invalid/jpeg-unpinned-signer.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "A complete v4 file whose ES256 signer chains to the TEST ROOT but is not pinned in trust.json. c2pa-rs reports it Trusted; the verifier must not.",
+      "expected_verdict": "OTHER_SIGNER",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "certificate.chain": "FAIL"
+      },
+      "verify_at": null,
+      "sha256": "sha256:fc8be16a6c17a00259136d7ebd248f0d8db117d8b2918c5a1c509c49f4b896c9",
+      "bytes": 36118,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "VALID",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-expired-signer",
+      "file": "media/invalid/jpeg-expired-signer.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "A complete v4 file signed by the PINNED signer whose certificate was valid only from 2020-01-01 to 2021-01-01. No RFC 3161 timestamp and no other historical evidence, so validity at signing time cannot be established.",
+      "expected_verdict": "INDETERMINATE",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "signature.post_quantum": "PASS",
+        "timestamp.trusted": "NOT_AVAILABLE"
+      },
+      "expected_not_pass": [
+        "certificate.validity"
+      ],
+      "verify_at": "2026-12-12T00:00:00Z",
+      "notes": "The signer is pinned, so certificate.chain must not FAIL (that would make it OTHER_SIGNER). Verify at any time after 2021-01-01T00:00:00Z (the vectors use 2026-12-12T00:00:00Z). c2pa-rs refuses to sign with an expired certificate, so the file was signed with a stand-in certificate for the same key and its x5chain then replaced with the expired certificate and re-signed (ES256 over the unchanged claim, then the ML-DSA countersignature).",
+      "sha256": "sha256:30c6e3f6f36c2de81aab0581d1129a05f8c4f724289c2b63b36039cf311b03ec",
+      "bytes": 36114,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Invalid",
+          "failure_codes": [
+            "signingCredential.expired",
+            "signingCredential.untrusted"
+          ],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated"
+          ]
+        },
+        "post_quantum": "VALID",
+        "identity_disclosure_problem": null,
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-v5-identity-inconsistent",
+      "file": "media/invalid/jpeg-v5-identity-inconsistent.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "Provenance v5 whose claim states INCLUDED while the identity snapshot states OMITTED_BY_USER_SETTING. Both signatures are valid, so the file is unchanged since signing, but what it says about the creator's identity is self-contradictory: no conclusion.",
+      "expected_verdict": "INDETERMINATE",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "PASS",
+        "identity.disclosure": "FAIL"
+      },
+      "verify_at": null,
+      "identity_disclosure_problem": "disclosure_policy_mismatch",
+      "sha256": "sha256:6ca84d2043e43333abc765f9269d97c54305879ec5a3a538021964f1e636f697",
+      "bytes": 36190,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": "Trusted",
+          "failure_codes": [],
+          "success_codes": [
+            "assertion.dataHash.match",
+            "assertion.hashedURI.match",
+            "claimSignature.insideValidity",
+            "claimSignature.validated",
+            "signingCredential.trusted"
+          ]
+        },
+        "post_quantum": "VALID",
+        "identity_disclosure_problem": "disclosure_policy_mismatch",
+        "manifest_count": 1
+      }
+    },
+    {
+      "id": "jpeg-malformed-jumbf",
+      "file": "media/invalid/jpeg-malformed-jumbf.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "valid-jpeg-v4 with the LBox of the active manifest's c2pa.assertions superbox set to 0x7FFFFF00, far past the end of its parent box.",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.structure": "FAIL"
+      },
+      "verify_at": null,
+      "sha256": "sha256:16b2aa57eaec60bfff3eed51ee5c4d170fe7706be7fc75238c5e443d2b49fdf4",
+      "bytes": 36102,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": null,
+          "reader_error": "_C2paVerify: Verify: claim superbox not found"
+        }
+      }
+    },
+    {
+      "id": "jpeg-two-c2pa-stores",
+      "file": "media/invalid/jpeg-two-c2pa-stores.jpg",
+      "kind": "media",
+      "media_type": "image/jpeg",
+      "description": "A JPEG carrying two C2PA manifest stores in two APP11 groups (JPEG-XT box instances 7 and the signer's own). The newer store is a complete, valid v4 manifest whose data hash covers the other store's bytes; the older one is a copy of valid-jpeg-v4's store. Ambiguous, so refused.",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.structure": "FAIL"
+      },
+      "verify_at": null,
+      "sha256": "sha256:d2d2fdb58f55d6d7a7be3bb231f46dee3b08c41fe4885125916e6ea82da93741",
+      "bytes": 61882,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": null,
+          "reader_error": "_C2paManifest: Manifest: more than one manifest store detected"
+        }
+      }
+    },
+    {
+      "id": "png-unsigned",
+      "file": "media/invalid/png-unsigned.png",
+      "kind": "media",
+      "media_type": "image/png",
+      "description": "A synthetic PNG. OneTime signs JPEG and MP4 only.",
+      "expected_verdict": "UNSUPPORTED_FORMAT",
+      "expected_checks": {},
+      "expected_not_pass": [
+        "input.format"
+      ],
+      "verify_at": null,
+      "sha256": "sha256:f38c512d708ee96a860d5a0c3b4288fb00caa8fb1fc213ae81b181a2a35cf81a",
+      "bytes": 5508,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": null,
+          "reader_error": "_C2paManifestNotFound: ManifestNotFound: no JUMBF data found"
+        }
+      }
+    },
+    {
+      "id": "text-renamed-jpg",
+      "file": "media/invalid/text-renamed.jpg",
+      "kind": "media",
+      "media_type": "text/plain",
+      "description": "A plain-text file named .jpg. The format is decided from the bytes, never from the extension: UNSUPPORTED_FORMAT, not UNREADABLE.",
+      "expected_verdict": "UNSUPPORTED_FORMAT",
+      "expected_checks": {},
+      "expected_not_pass": [
+        "input.format"
+      ],
+      "verify_at": null,
+      "sha256": "sha256:32cef526ba2e3602c1fef92cb08b2302dd8fda4125e3d96e08c2e951900fd32e",
+      "bytes": 114,
+      "observed": {
+        "c2pa_rs": {
+          "validation_state": null,
+          "reader_error": "_C2paNotSupported: NotSupported: type is unsupported"
+        }
+      }
+    },
+    {
+      "id": "zip-share-valid",
+      "file": "archives/share-valid.zip",
+      "kind": "archive",
+      "media_type": "application/zip",
+      "description": "A OneTime-style share ZIP: STORE, exactly two entries (onetime_1767225600000.jpg = valid-jpeg-v4, then README.md), no extra fields, comments, descriptors, encryption or ZIP64.",
+      "expected_verdict": "VERIFIED",
+      "expected_checks": {
+        "input.format": "PASS",
+        "credentials.present": "PASS",
+        "credentials.structure": "PASS",
+        "media.integrity": "PASS",
+        "signature.classical": "PASS",
+        "assertions.integrity": "PASS",
+        "certificate.chain": "PASS",
+        "certificate.validity": "PASS",
+        "signature.post_quantum": "PASS",
+        "device.attestation": "NOT_AVAILABLE",
+        "timestamp.trusted": "NOT_AVAILABLE"
+      },
+      "verify_at": null,
+      "sha256": "sha256:d6601e256e471830d8cebbd895556239b33bb7f30521dbe69b7d691e1b3bd2df",
+      "bytes": 36609
+    },
+    {
+      "id": "zip-path-traversal",
+      "file": "archives/path-traversal.zip",
+      "kind": "archive",
+      "media_type": "application/zip",
+      "description": "The media entry is named ../onetime_1767225600000.jpg.",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {},
+      "expected_not_pass": [
+        "input.format"
+      ],
+      "verify_at": null,
+      "zip_problem": "unsafe_name",
+      "sha256": "sha256:76e50430227c6b3d373bc979fbf1edceb6edf0ca60f7bf2adc28659560879073",
+      "bytes": 36615
+    },
+    {
+      "id": "zip-absolute-path",
+      "file": "archives/absolute-path.zip",
+      "kind": "archive",
+      "media_type": "application/zip",
+      "description": "The media entry is named /onetime_1767225600000.jpg.",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {},
+      "expected_not_pass": [
+        "input.format"
+      ],
+      "verify_at": null,
+      "zip_problem": "unsafe_name",
+      "sha256": "sha256:57372c2e41cad20559984e85177d11fe00dca1dbf773a65fcc2963a9a470f5c1",
+      "bytes": 36611
+    },
+    {
+      "id": "zip-backslash-path",
+      "file": "archives/backslash-path.zip",
+      "kind": "archive",
+      "media_type": "application/zip",
+      "description": "The media entry is named media\\onetime_1767225600000.jpg.",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {},
+      "expected_not_pass": [
+        "input.format"
+      ],
+      "verify_at": null,
+      "zip_problem": "unsafe_name",
+      "sha256": "sha256:8e5a7851f17c5691b44d94d7564e65ba8421c3d78d23011ed284d9042324302a",
+      "bytes": 36621
+    },
+    {
+      "id": "zip-drive-letter",
+      "file": "archives/drive-letter.zip",
+      "kind": "archive",
+      "media_type": "application/zip",
+      "description": "The media entry is named C:onetime_1767225600000.jpg.",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {},
+      "expected_not_pass": [
+        "input.format"
+      ],
+      "verify_at": null,
+      "zip_problem": "unsafe_name",
+      "sha256": "sha256:29d3d0c7f18ab97d01056f90abc63903be08d139a2733bfbb794753336748fe1",
+      "bytes": 36613
+    },
+    {
+      "id": "zip-bomb",
+      "file": "archives/bomb.zip",
+      "kind": "archive",
+      "media_type": "application/zip",
+      "description": "onetime_1767225600000.jpg is 4 MiB of zeros, DEFLATE-compressed to a few kilobytes (expansion ratio far above 10).",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {},
+      "expected_not_pass": [
+        "input.format"
+      ],
+      "verify_at": null,
+      "zip_problem": "expansion",
+      "sha256": "sha256:0b82fe90a1b8c8f6bbd2dfb241b9b48be83854b9a77939f89e2c9c09d3110be8",
+      "bytes": 4587
+    },
+    {
+      "id": "zip-nested",
+      "file": "archives/nested.zip",
+      "kind": "archive",
+      "media_type": "application/zip",
+      "description": "The first entry is a ZIP (onetime_1767225600000.zip = share-valid.zip), then README.md.",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {},
+      "expected_not_pass": [
+        "input.format"
+      ],
+      "verify_at": null,
+      "zip_problem": "nested_archive",
+      "sha256": "sha256:bef350cbf5e8be56b166138d55e2cee14a687645265f74a1a3c1ffe0bb8dc6a5",
+      "bytes": 37116
+    },
+    {
+      "id": "zip-two-media",
+      "file": "archives/two-media.zip",
+      "kind": "archive",
+      "media_type": "application/zip",
+      "description": "Two media entries (onetime_1767225600000.jpg and onetime_1767225600001.jpg), both valid-jpeg-v4.",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {},
+      "expected_not_pass": [
+        "input.format"
+      ],
+      "verify_at": null,
+      "zip_problem": "multiple_media",
+      "sha256": "sha256:4e2ea9a50195968d78bd2253243dba2e6405bea4ca8853f23b4d00329770e165",
+      "bytes": 72478
+    },
+    {
+      "id": "zip-encrypted-flag",
+      "file": "archives/encrypted-flag.zip",
+      "kind": "archive",
+      "media_type": "application/zip",
+      "description": "The media entry has general-purpose flag bit 0 (encrypted) set; its bytes are not actually encrypted.",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {},
+      "expected_not_pass": [
+        "input.format"
+      ],
+      "verify_at": null,
+      "zip_problem": "encrypted",
+      "sha256": "sha256:d7113fa32edc557f64a7916f5b189bf40df42d6c95c334fa8bf3c5816013605a",
+      "bytes": 36609
+    },
+    {
+      "id": "zip-zip64",
+      "file": "archives/zip64.zip",
+      "kind": "archive",
+      "media_type": "application/zip",
+      "description": "Both entries carry ZIP64 extra fields, and the archive ends with a ZIP64 end record and locator (counts/sizes 0xFFFF/0xFFFFFFFF in the end record).",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {},
+      "expected_not_pass": [
+        "input.format"
+      ],
+      "verify_at": null,
+      "zip_problem": "zip64",
+      "sha256": "sha256:d4b9094c193d2f69bb3da83dbcd1a9a4baca836d9a4f387cd6932300c51df480",
+      "bytes": 36781
+    },
+    {
+      "id": "zip-crc-mismatch",
+      "file": "archives/crc-mismatch.zip",
+      "kind": "archive",
+      "media_type": "application/zip",
+      "description": "The media entry's CRC-32 (local and central headers agree) does not match its bytes.",
+      "expected_verdict": "UNREADABLE",
+      "expected_checks": {},
+      "expected_not_pass": [
+        "input.format"
+      ],
+      "verify_at": null,
+      "zip_problem": "checksum",
+      "sha256": "sha256:2cbf043689c0b7887684569b084740a2ed5fbd879dde6d16def911bdde764e25",
+      "bytes": 36609
+    }
+  ]
+}

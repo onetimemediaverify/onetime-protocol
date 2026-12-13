@@ -1,0 +1,18 @@
+OneTime Protocol and Independent Verifier
+Copyright 2026 OneTime Verify, Inc.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Trademarks
+----------
+"OneTime", "OneTime Verify", "OneTime Verified" and the OneTime logos are trademarks of
+OneTime Verify, Inc. As section 6 of the Apache License states, the License does not grant
+permission to use them, except as required for reasonable and customary use in describing the
+origin of the Work. A modified version of this software must not be presented as OneTime's
+verifier, and its results must not be presented as OneTime's.
+
+Third-party software
+--------------------
+This software uses, without bundling, the following libraries, each under its own licence:
+  c2pa-python and c2pa-rs (Content Authenticity Initiative) -- Apache-2.0 or MIT
+  cryptography (Python Cryptographic Authority) -- Apache-2.0 or BSD-3-Clause

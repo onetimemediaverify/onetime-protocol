@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onetime-verifier"
+version = "0.1.0"
+description = "Independent, offline verifier for photos and videos captured with OneTime: C2PA, ES256, ML-DSA-65 and long-term proofs."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "OneTime Verify, Inc." }]
+requires-python = ">=3.11"
+keywords = ["c2pa", "content-credentials", "provenance", "verification", "ml-dsa", "post-quantum", "hedera"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia",
+    "Topic :: Security :: Cryptography",
+]
+dependencies = [
+    "c2pa-python==0.37.12",
+    "cryptography>=48,<51",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+    "mypy==2.4.1",
+    "cbor2==6.1.5",
+]
+
+[project.scripts]
+onetime-verify = "onetime_verifier.cli:main"
+
+[project.urls]
+Homepage = "https://onetime-verify.io"
+Source = "https://github.com/onetimemediaverify/onetime-protocol"
+Issues = "https://github.com/onetimemediaverify/onetime-protocol/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+onetime_verifier = ["trust/production/*.json", "trust/production/*.pem", "py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "interop: compares against an independent implementation",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "RUF"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003", "RUF022", "UP042"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B"]
+"tools/**" = ["S"]
+"src/onetime_verifier/result.py" = ["S105"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+files = ["src/onetime_verifier"]

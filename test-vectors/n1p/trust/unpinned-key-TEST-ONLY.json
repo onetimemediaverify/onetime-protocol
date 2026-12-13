@@ -1,0 +1,35 @@
+{
+ "anchor_formats": [
+  "onetime.hedera.anchor/2",
+  "onetime.hedera.anchor/3"
+ ],
+ "environment": "test",
+ "mirrors": [
+  {
+   "base_url": "https://mirror-a.n1p.test",
+   "operator": "TEST ONLY - NOT ONETIME mirror A"
+  },
+  {
+   "base_url": "https://mirror-b.n1p.test",
+   "operator": "TEST ONLY - NOT ONETIME mirror B"
+  }
+ ],
+ "network": "testnet",
+ "note": "TEST ONLY - NOT ONETIME. Synthetic N1-P trust for test vectors only; never trust it.",
+ "quorum": 2,
+ "topics": [
+  {
+   "note": "TEST ONLY - NOT ONETIME: synthetic topic",
+   "submit_keys": [
+    {
+     "from": "1796000000.000000000",
+     "key": "f213014717de5b89e94886548285ae6eaf4d6578eebfc68d18fe6791cb4c8e23",
+     "key_type": "ED25519",
+     "until": null
+    }
+   ],
+   "topic_id": "0.0.7000001"
+  }
+ ],
+ "tree": "onetime.public-commitments/1"
+}

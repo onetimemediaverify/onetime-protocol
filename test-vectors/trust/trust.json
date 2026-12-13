@@ -1,0 +1,33 @@
+{
+  "format": "onetime.verifier-trust/1",
+  "profile": "test",
+  "environment": "test",
+  "description": "TEST ONLY - NOT ONETIME. Synthetic trust material for the test vectors in this repository. Never trust it outside tests.",
+  "c2pa": {
+    "roots": [
+      "root-ca.pem"
+    ],
+    "signers": [
+      {
+        "certificate_sha256": "sha256:90c3ed8f7681a726fc7a08f639d6d8201af61fa4c3a1e1b1c0d0667d0d9526bc",
+        "generation": "pq",
+        "profile_id": "test-pq-v1",
+        "subject": "OU=onetime-protocol test vectors,O=TEST ONLY - NOT ONETIME,CN=TEST ONLY - NOT ONETIME - Test Signer",
+        "certificate": "signer.pem",
+        "not_before": "2025-01-01T00:00:00Z",
+        "not_after": "2045-01-01T00:00:00Z"
+      },
+      {
+        "certificate_sha256": "sha256:1cd054da4155b58d0bc70bfd525ce342e29de8a378559da99aeaacf6fad9f1e2",
+        "generation": "pq",
+        "profile_id": "test-pq-expired-v1",
+        "subject": "OU=onetime-protocol test vectors,O=TEST ONLY - NOT ONETIME,CN=TEST ONLY - NOT ONETIME - Expired Test Signer",
+        "certificate": "signer-expired.pem",
+        "not_before": "2020-01-01T00:00:00Z",
+        "not_after": "2021-01-01T00:00:00Z"
+      }
+    ]
+  },
+  "pq_bundle": "pq-trust-bundle.json",
+  "n1p": null
+}

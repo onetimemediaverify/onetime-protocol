@@ -1,0 +1,24 @@
+{
+  "format": "onetime.verifier-trust/1",
+  "profile": "production",
+  "environment": "production",
+  "description": "OneTime production trust material, pinned in the verifier: the root CA, the C2PA signing certificates OneTime uses, and OneTime's ML-DSA-65 provenance keys.",
+  "c2pa": {
+    "roots": [
+      "root-ca.pem"
+    ],
+    "signers": [
+      {
+        "certificate_sha256": "sha256:8cd4a07af22b9bb2357e59761060bb3e568332149328400a5a7388f00b6ddc8b",
+        "generation": "pq",
+        "profile_id": "prod-2026-10-pq-v1",
+        "subject": "OU=service,O=OneTime,CN=OneTime",
+        "certificate": "signer-prod-2026-10-pq-v1.pem",
+        "not_before": "2026-10-14T16:43:37Z",
+        "not_after": "2027-10-14T16:48:37Z"
+      }
+    ]
+  },
+  "pq_bundle": "pq-trust-bundle.json",
+  "n1p": null
+}

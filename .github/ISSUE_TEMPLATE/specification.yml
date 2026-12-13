@@ -1,0 +1,16 @@
+name: Specification question or error
+description: Something in specification/ is unclear, incomplete or does not match the verifier.
+labels: [specification]
+body:
+  - type: input
+    id: document
+    attributes:
+      label: Document and section
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: What is unclear or wrong?
+    validations:
+      required: true

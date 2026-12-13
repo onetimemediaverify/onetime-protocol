@@ -1,0 +1,256 @@
+{
+ "expected": {
+  "commitments": [
+   "e4688e81001a7f4483b44a1a26c03c61b1e524d5448630d10e034b5594c84dc3",
+   "d776a0070a03a1e24623afe22ff3c7780e682638af540a48e01ec865c8ae4c69",
+   "38a51406a4f33b3698e41d415e3f95b09d84922a4e544ca628a26a43597621f5",
+   "51d741cd4116e95df18eaf40e118296cfa9bfcdad7f6be3b043d5d452ece6048",
+   "0ed1c3ecf3fa3e962ad24a3c2103f5e19e26a695c4816a272a7b98494eb27d6b",
+   "9b37976422264916d408952f1857e6c05e9edc3768102e1cbc20df5fd0d1a0d4",
+   "74cefcb477887f18581a2c3c38959be6b825e6719742ee5cacddba56ead81167"
+  ],
+  "package": {
+   "sealed_head": "c8443249075893eca6167abb357d855be08b922165e902d10c01437f354e0486",
+   "serialized": "{\"anchor\":{\"consensus_timestamp\":\"1797108600.123456789\",\"network\":\"testnet\",\"sequence_number\":7,\"topic_id\":\"0.0.7000003\"},\"commitment\":{\"audit_path\":[\"b005ab91a1800f53922f8860fcbe8e17f4fa14e2fb32d1ae7b0bc6fb12580f65\",\"2dee1c02e17051d1642371c6b8ada4b14b311b028cdcd1d5a98fef06759536b0\",\"164ed3e8a0b8870acf1cbf50cf7226fcc1e6f499ec9f40361cad41a5ad1ce427\"],\"leaf_index\":2,\"salt\":\"lDIYoAOg-MgzWyHynTACekg6Jqc07_CP4sCNnDyTe_8\",\"tree_size\":5},\"environment\":\"staging\",\"format\":\"onetime.proof-package/2\"}",
+   "sha256": "434e690538957977355dac6fc1dad76461c57a6f58d2392dd49cdfcef0946d2a"
+  },
+  "paths": [
+   {
+    "audit_path": [],
+    "leaf_index": 0,
+    "tree_size": 1
+   },
+   {
+    "audit_path": [
+     "76992b51bf2b70e1efd91d823eb4c3adf5cfba84d392138a623de4caf47fc28b"
+    ],
+    "leaf_index": 0,
+    "tree_size": 2
+   },
+   {
+    "audit_path": [
+     "91d84a5aa13b713ecc2f02fa36812cf0f4abc122f52453bc7afd5b1325c97663"
+    ],
+    "leaf_index": 1,
+    "tree_size": 2
+   },
+   {
+    "audit_path": [
+     "2dee1c02e17051d1642371c6b8ada4b14b311b028cdcd1d5a98fef06759536b0"
+    ],
+    "leaf_index": 2,
+    "tree_size": 3
+   },
+   {
+    "audit_path": [
+     "fa10896e46f43b6cf45d1c41229064db5c7fe554ac03c5e0b4f29d704d26b990",
+     "2dee1c02e17051d1642371c6b8ada4b14b311b028cdcd1d5a98fef06759536b0"
+    ],
+    "leaf_index": 3,
+    "tree_size": 4
+   },
+   {
+    "audit_path": [
+     "194ffd28b074c6fe3a8406b367fc1aebfaf1e7ca900217c86c2222ebf464f163"
+    ],
+    "leaf_index": 4,
+    "tree_size": 5
+   },
+   {
+    "audit_path": [
+     "b005ab91a1800f53922f8860fcbe8e17f4fa14e2fb32d1ae7b0bc6fb12580f65",
+     "2dee1c02e17051d1642371c6b8ada4b14b311b028cdcd1d5a98fef06759536b0",
+     "164ed3e8a0b8870acf1cbf50cf7226fcc1e6f499ec9f40361cad41a5ad1ce427"
+    ],
+    "leaf_index": 2,
+    "tree_size": 5
+   },
+   {
+    "audit_path": [
+     "164ed3e8a0b8870acf1cbf50cf7226fcc1e6f499ec9f40361cad41a5ad1ce427",
+     "194ffd28b074c6fe3a8406b367fc1aebfaf1e7ca900217c86c2222ebf464f163"
+    ],
+    "leaf_index": 5,
+    "tree_size": 6
+   },
+   {
+    "audit_path": [
+     "ed4e1afa4c1909b68ae1fe653a7898feca0bb3d8972695392654a4f9d40febb5",
+     "194ffd28b074c6fe3a8406b367fc1aebfaf1e7ca900217c86c2222ebf464f163"
+    ],
+    "leaf_index": 6,
+    "tree_size": 7
+   },
+   {
+    "audit_path": [
+     "fa10896e46f43b6cf45d1c41229064db5c7fe554ac03c5e0b4f29d704d26b990",
+     "2dee1c02e17051d1642371c6b8ada4b14b311b028cdcd1d5a98fef06759536b0",
+     "c40d47677207917f520e8fd369e30012798a450e3b391b040d191744010f2791"
+    ],
+    "leaf_index": 3,
+    "tree_size": 7
+   },
+   {
+    "audit_path": [
+     "76992b51bf2b70e1efd91d823eb4c3adf5cfba84d392138a623de4caf47fc28b",
+     "721e2eda1408c7d0a9bc4179a03d92451d2f715336ad49a7d6903be4ebf6a9be",
+     "c40d47677207917f520e8fd369e30012798a450e3b391b040d191744010f2791"
+    ],
+    "leaf_index": 0,
+    "tree_size": 7
+   }
+  ],
+  "roots": {
+   "1": "91d84a5aa13b713ecc2f02fa36812cf0f4abc122f52453bc7afd5b1325c97663",
+   "2": "2dee1c02e17051d1642371c6b8ada4b14b311b028cdcd1d5a98fef06759536b0",
+   "3": "09f5a3e56618e98d5df06b410c5a163f1f92b729ae136c001abae675f16cf286",
+   "4": "194ffd28b074c6fe3a8406b367fc1aebfaf1e7ca900217c86c2222ebf464f163",
+   "5": "36266c18b711cc843efaf014f83ef47800062e7787413926e5426eeac08fef14",
+   "6": "747fce16408fff5d99dfc877d7a16f284f1d09c0cc2c63cd508a3f8d5ab150e7",
+   "7": "59190518fe834b1566019fc23068969157f7dd8ba9163340671bc600928d5526"
+  },
+  "salt_text": [
+   "Ymr17mGAd1G2_20RDybmCSAuzrabicWnxLZUtKCyd3c",
+   "jOiV0ESUCJzIpoVq4w2ak8jDMi2GEUCnOXjA61Cmd0o",
+   "lDIYoAOg-MgzWyHynTACekg6Jqc07_CP4sCNnDyTe_8",
+   "VFSF5uIXuKgAHM4Qas_jKIwQByVQFxEsH9VsuJcPKuY",
+   "glv1tazEDd9AAbQ5iGBKRz4nk7dvczax8jW3T2eNnng",
+   "J0b8XphOnbULmF9R9RRQpsXrVw-y-U14R2gD4pYjaoo",
+   "pueDT6FdiYk-qJ2rtI-qOkZzdvrAY52K9HTiLtQh1Dg"
+  ],
+  "seals": [
+   "c8443249075893eca6167abb357d855be08b922165e902d10c01437f354e0486",
+   "a84d5ed2de5b81c3581df33630778c52ac52a0fbc23680d5cf232fccae4b3343",
+   "667ef2f7ca0d8c81163264f485bc9a571d4bb6b274b851b1b09d2de603bc8114",
+   "5f8b0ff5e462d6f9ea72cc6b28fb4fe26d4b174a2251ab35e493c38f0ddefa1f"
+  ]
+ },
+ "format": "onetime.n1p-test-vectors/1",
+ "inputs": {
+  "leaves": [
+   {
+    "environment": "staging",
+    "salt": "626af5ee61807751b6ff6d110f26e609202eceb69b89c5a7c4b654b4a0b27777",
+    "store": "1775a552f68effa8df8aaed006d3c79519d1a7395b3bc139266c44a00f6f876b"
+   },
+   {
+    "environment": "staging",
+    "salt": "8ce895d04494089cc8a6856ae30d9a93c8c3322d861140a73978c0eb50a6774a",
+    "store": "339639533b74d3c43fb5aea33f4814c0788d4e6ab60d348c41754d82f618cf18339639533b74d3c43fb5aea33f4814c0788d4e6ab60d348c41754d82f618cf18"
+   },
+   {
+    "environment": "staging",
+    "salt": "943218a003a0f8c8335b21f29d30027a483a26a734eff08fe2c08d9c3c937bff",
+    "store": "90682cff94d494194dc06c706b8af1f5abf77d38d3335f4e3dbe8188c66fe0c990682cff94d494194dc06c706b8af1f5abf77d38d3335f4e3dbe8188c66fe0c990682cff94d494194dc06c706b8af1f5abf77d38d3335f4e3dbe8188c66fe0c9"
+   },
+   {
+    "environment": "staging",
+    "salt": "545485e6e217b8a8001cce106acfe3288c1007255017112c1fd56cb8970f2ae6",
+    "store": "4aca00df71dc52e1d8497486f5adb8e1930db7be8cfca19ae8e14b9787cabcda4aca00df71dc52e1d8497486f5adb8e1930db7be8cfca19ae8e14b9787cabcda4aca00df71dc52e1d8497486f5adb8e1930db7be8cfca19ae8e14b9787cabcda4aca00df71dc52e1d8497486f5adb8e1930db7be8cfca19ae8e14b9787cabcda"
+   },
+   {
+    "environment": "staging",
+    "salt": "825bf5b5acc40ddf4001b43988604a473e2793b76f7336b1f235b74f678d9e78",
+    "store": "1ca5d57b4eff4473c93fbb356dff8eaa49001cff3c6795b8ab2ea1b70454a10e1ca5d57b4eff4473c93fbb356dff8eaa49001cff3c6795b8ab2ea1b70454a10e1ca5d57b4eff4473c93fbb356dff8eaa49001cff3c6795b8ab2ea1b70454a10e1ca5d57b4eff4473c93fbb356dff8eaa49001cff3c6795b8ab2ea1b70454a10e1ca5d57b4eff4473c93fbb356dff8eaa49001cff3c6795b8ab2ea1b70454a10e"
+   },
+   {
+    "environment": "production",
+    "salt": "2746fc5e984e9db50b985f51f51450a6c5eb570fb2f94d78476803e296236a8a",
+    "store": "63839b0c59122ee4a639730af64bbbfe83552b1f93c38e131a6f3b71b860e79b63839b0c59122ee4a639730af64bbbfe83552b1f93c38e131a6f3b71b860e79b63839b0c59122ee4a639730af64bbbfe83552b1f93c38e131a6f3b71b860e79b63839b0c59122ee4a639730af64bbbfe83552b1f93c38e131a6f3b71b860e79b63839b0c59122ee4a639730af64bbbfe83552b1f93c38e131a6f3b71b860e79b63839b0c59122ee4a639730af64bbbfe83552b1f93c38e131a6f3b71b860e79b"
+   },
+   {
+    "environment": "staging",
+    "salt": "a6e7834fa15d89893ea89dabb48faa3a467376fac0639d8af474e22ed421d438",
+    "store": "00"
+   }
+  ],
+  "note": "Inputs for the N1-P known-answer tests. C = SHA-256(frame('OneTime/N1-P/manifest-commitment/v1') || frame(environment) || frame(salt) || frame(SHA-256(store))); frame(x) = 4-byte big-endian length || x. Tree: RFC 6962 over the C values. Sealed head H = SHA-256(frame('OneTime/N1-P/anchored-head/v1') || frame(environment) || frame(checkpoint_digest) || frame(size as 8-byte big-endian) || frame(root)). Package: onetime.proof-package/2, JSON with sorted keys and no whitespace; salt as unpadded base64url. Leaf 5 is a production commitment on purpose: one tree is one environment in OneTime, but the vectors only test the arithmetic.",
+  "package": {
+   "checkpoint_digest": "sha256:abababababababababababababababababababababababababababababababab",
+   "consensus_timestamp": "1797108600.123456789",
+   "leaf_index": 2,
+   "network": "testnet",
+   "sequence_number": 7,
+   "topic_id": "0.0.7000003",
+   "tree_size": 5
+  },
+  "paths": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    0,
+    7
+   ]
+  ],
+  "seals": [
+   {
+    "checkpoint_digest": "sha256:abababababababababababababababababababababababababababababababab",
+    "environment": "staging",
+    "size": 5
+   },
+   {
+    "checkpoint_digest": "sha256:abababababababababababababababababababababababababababababababab",
+    "environment": "staging",
+    "size": 4
+   },
+   {
+    "checkpoint_digest": "sha256:0101010101010101010101010101010101010101010101010101010101010101",
+    "environment": "production",
+    "size": 7
+   },
+   {
+    "checkpoint_digest": "sha256:acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac",
+    "environment": "staging",
+    "size": 5
+   }
+  ],
+  "tree_sizes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "source": "Copied (inputs and expected answers) from OneTime's N1-P known-answer vectors, generated 2026-12-12 by an independent hashlib-only implementation of the specification. Synthetic salts and stores; environment names are plain strings (leaf 5 uses 'production' only to test the arithmetic). One change: the package's topic id was replaced by a synthetic one, which changes only the package bytes and their SHA-256 (recomputed), not the sealed head."
+}

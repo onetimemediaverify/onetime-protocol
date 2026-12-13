@@ -1,0 +1,1573 @@
+{
+ "check_ids": [
+  "n1p.package",
+  "n1p.commitment",
+  "n1p.inclusion",
+  "n1p.anchor",
+  "n1p.topic_key",
+  "n1p.evidence_time"
+ ],
+ "format": "onetime.n1p-verifier-vectors/1",
+ "note": "TEST ONLY - NOT ONETIME. Expected status of each N1-P check per vector, for onetime_verifier.n1p.verify_n1p. Paths are relative to this folder.",
+ "vectors": [
+  {
+   "description": "leaf 2 of 5 under anchor /2; topic key established by Hedera",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "PASS",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "PASS"
+    },
+    "codes": {},
+    "evidence_time": "2026-12-11T14:55:00.200000Z",
+    "key_established_by": "hedera"
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "valid-v2"
+  },
+  {
+   "description": "leaf 6 of 7 under anchor /3",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "PASS",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "PASS"
+    },
+    "codes": {},
+    "evidence_time": "2026-12-11T15:10:00.300000Z",
+    "key_established_by": "hedera"
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v3-leaf6.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-6.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "valid-v3"
+  },
+  {
+   "description": "quorum 1 of 2, one mirror down",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "PASS",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "PASS"
+    },
+    "codes": {},
+    "evidence_time": "2026-12-11T14:55:00.200000Z",
+    "key_established_by": "hedera"
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/partial-outage.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/quorum-1-TEST-ONLY.json"
+   },
+   "name": "valid-quorum-1-partial-outage"
+  },
+  {
+   "description": "the key was rotated after the anchor; the trust pins both periods",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "PASS",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "PASS"
+    },
+    "codes": {},
+    "evidence_time": "2026-12-11T14:55:00.200000Z",
+    "key_established_by": "trust"
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/rotated-after-anchors.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/rotated-TEST-ONLY.json"
+   },
+   "name": "valid-rotated-history"
+  },
+  {
+   "description": "offline: package, commitment and path shape only",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.offline",
+     "n1p.inclusion": "n1p.inclusion.offline"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": false,
+    "package": "packages/v2-leaf2.json",
+    "recordings": null,
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "offline"
+  },
+  {
+   "description": "offline, audit path of the wrong length",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "FAIL",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.inclusion": "n1p.inclusion.path_shape"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": false,
+    "package": "packages/bad-path-shape.json",
+    "recordings": null,
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "offline-bad-path-shape"
+  },
+  {
+   "description": "no N1-P trust material (production in v0.1)",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "UNSUPPORTED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "UNSUPPORTED",
+     "n1p.inclusion": "UNSUPPORTED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "UNSUPPORTED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.not_deployed"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": null
+   },
+   "name": "no-trust"
+  },
+  {
+   "description": "no N1-P trust material, offline",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "UNSUPPORTED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "UNSUPPORTED",
+     "n1p.inclusion": "UNSUPPORTED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "UNSUPPORTED"
+    },
+    "codes": {
+     "n1p.inclusion": "n1p.not_deployed"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": false,
+    "package": "packages/v2-leaf2.json",
+    "recordings": null,
+    "store": "stores/store-2.bin",
+    "trust": null
+   },
+   "name": "no-trust-offline"
+  },
+  {
+   "description": "the file has no manifest store",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_AVAILABLE",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.commitment": "n1p.commitment.no_manifest_store"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/empty.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "empty-store"
+  },
+  {
+   "description": "one bit of the salt changed",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "FAIL",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.inclusion": "n1p.inclusion.sealed_head_mismatch"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/wrong-salt.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "wrong-salt"
+  },
+  {
+   "description": "another capture's manifest store with this package",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "FAIL",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.inclusion": "n1p.inclusion.sealed_head_mismatch"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-3.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "other-file"
+  },
+  {
+   "description": "leaf index 3 instead of 2",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "FAIL",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.inclusion": "n1p.inclusion.sealed_head_mismatch"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/wrong-index.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "wrong-index"
+  },
+  {
+   "description": "one audit-path hash changed",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "FAIL",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.inclusion": "n1p.inclusion.sealed_head_mismatch"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/bad-path.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "bad-path"
+  },
+  {
+   "description": "audit path one hash short",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "FAIL",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.inclusion": "n1p.inclusion.path_shape"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/bad-path-shape.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "bad-path-shape"
+  },
+  {
+   "description": "tree size 6 instead of 5 (path still the right length)",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "FAIL",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.inclusion": "n1p.inclusion.sealed_head_mismatch"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/tampered-size.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "tampered-size"
+  },
+  {
+   "description": "tree size 4 instead of 5 (path the wrong length)",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "FAIL",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.inclusion": "n1p.inclusion.path_shape"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/tampered-size-shape.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "tampered-size-shape"
+  },
+  {
+   "description": "the package names another environment",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "FAIL",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.environment_mismatch"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/wrong-environment.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "wrong-environment"
+  },
+  {
+   "description": "the package names an untrusted topic",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "FAIL",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.topic_not_trusted"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/wrong-topic.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "wrong-topic"
+  },
+  {
+   "description": "the package names mainnet",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "FAIL",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.topic_not_trusted"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/wrong-network.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "wrong-network"
+  },
+  {
+   "description": "the package states another consensus timestamp",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "FAIL",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.position_mismatch"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/position-mismatch.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "position-mismatch"
+  },
+  {
+   "description": "the package points at an anchor /1 (no sealed head)",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "FAIL",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.no_public_head"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/anchor-v1.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "anchor-v1"
+  },
+  {
+   "description": "anchor /3 without a sealed head",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "FAIL",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.no_public_head"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/anchor-v3-no-public.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "anchor-v3-no-public"
+  },
+  {
+   "description": "an anchor of another environment on the topic",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "FAIL",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.environment_mismatch"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/anchor-other-environment.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "anchor-other-environment"
+  },
+  {
+   "description": "the message is not an anchor",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "FAIL",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.not_an_anchor"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/anchor-not-an-anchor.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "anchor-not-an-anchor"
+  },
+  {
+   "description": "an anchor version this verifier does not know",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "UNSUPPORTED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.unsupported_format"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/anchor-unknown-version.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "anchor-unknown-version"
+  },
+  {
+   "description": "the trust accepts /2 only; the anchor is /3",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "UNSUPPORTED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.format_not_accepted"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v3-leaf6.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-6.bin",
+    "trust": "trust/only-v2-TEST-ONLY.json"
+   },
+   "name": "anchor-format-not-accepted"
+  },
+  {
+   "description": "no message at the package's position",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "FAIL",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.missing"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/anchor-missing.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "anchor-missing"
+  },
+  {
+   "description": "no mirror reachable",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "INDETERMINATE",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.mirror_unavailable"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/outage.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "mirror-outage"
+  },
+  {
+   "description": "every mirror answers 503",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "INDETERMINATE",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.mirror_unavailable"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/outage-503.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "mirror-outage-503"
+  },
+  {
+   "description": "quorum 2 of 2, one mirror down",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "INDETERMINATE",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.mirror_unavailable"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/partial-outage.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "mirror-partial-outage"
+  },
+  {
+   "description": "one mirror answers HTML; quorum 2 of 2",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "INDETERMINATE",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.mirror_unavailable"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/mirror-b-not-json.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "mirror-not-json"
+  },
+  {
+   "description": "the mirrors serve different message bytes",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "INDETERMINATE",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.mirrors_disagree"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/disagreement.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "mirror-disagreement"
+  },
+  {
+   "description": "both mirrors serve a rewritten message whose running hash no longer links",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "INDETERMINATE",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.running_hash_broken"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/running-hash-broken.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "running-hash-broken"
+  },
+  {
+   "description": "the previous message is not served",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "INDETERMINATE",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.anchor": "n1p.anchor.mirror_unavailable"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/previous-missing.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "previous-message-missing"
+  },
+  {
+   "description": "the topic record cannot be read",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "INDETERMINATE"
+    },
+    "codes": {
+     "n1p.topic_key": "n1p.topic_key.mirror_unavailable"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/topic-record-outage.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "topic-record-outage"
+  },
+  {
+   "description": "the mirrors do not know the topic record",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "INDETERMINATE"
+    },
+    "codes": {
+     "n1p.topic_key": "n1p.topic_key.record_missing"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/topic-record-missing.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "topic-record-missing"
+  },
+  {
+   "description": "the mirrors report different submit keys",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "INDETERMINATE"
+    },
+    "codes": {
+     "n1p.topic_key": "n1p.topic_key.mirrors_disagree"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/topic-record-disagreement.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "topic-record-disagreement"
+  },
+  {
+   "description": "Hedera shows a key the trust does not pin",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "FAIL"
+    },
+    "codes": {
+     "n1p.topic_key": "n1p.topic_key.not_pinned"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/unpinned-key-TEST-ONLY.json"
+   },
+   "name": "unpinned-submit-key"
+  },
+  {
+   "description": "the topic has no submit key",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "FAIL"
+    },
+    "codes": {
+     "n1p.topic_key": "n1p.topic_key.no_submit_key"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/no-submit-key.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "no-submit-key"
+  },
+  {
+   "description": "Hedera shows key B in force since before the anchor; the trust pins key A for the anchor's time",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "FAIL"
+    },
+    "codes": {
+     "n1p.topic_key": "n1p.topic_key.not_pinned"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/rotated-before-anchor.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/pinned-late-TEST-ONLY.json"
+   },
+   "name": "rotated-key-outside-period"
+  },
+  {
+   "description": "the key was rotated after the anchor; the trust knows only the old key",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "INDETERMINATE"
+    },
+    "codes": {
+     "n1p.topic_key": "n1p.topic_key.changed_after_trust"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/rotated-after-anchors.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "topic-changed-after-trust"
+  },
+  {
+   "description": "the trust's new period starts 1 ns after the update",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "INDETERMINATE"
+    },
+    "codes": {
+     "n1p.topic_key": "n1p.topic_key.changed_after_trust"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/rotated-after-anchors.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/rotated-wrong-start-TEST-ONLY.json"
+   },
+   "name": "rotated-wrong-start"
+  },
+  {
+   "description": "the trust's history does not reach back to the anchor",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "INDETERMINATE"
+    },
+    "codes": {
+     "n1p.topic_key": "n1p.topic_key.unknown_at_anchor"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/rotated-after-anchors.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/history-too-short-TEST-ONLY.json"
+   },
+   "name": "history-too-short"
+  },
+  {
+   "description": "the verifier's clock is an hour before the anchor",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "FAIL",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "PASS"
+    },
+    "codes": {
+     "n1p.evidence_time": "n1p.evidence_time.anchor_in_future"
+    },
+    "evidence_time": null,
+    "key_established_by": "hedera"
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-11T13:55:00.200000Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "anchor-in-future"
+  },
+  {
+   "description": "the manifest claims a signing time 10 minutes after the anchor",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "FAIL",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "PASS"
+    },
+    "codes": {
+     "n1p.evidence_time": "n1p.evidence_time.claim_after_anchor"
+    },
+    "evidence_time": null,
+    "key_established_by": "hedera"
+   },
+   "input": {
+    "claimed_signing_time": "2026-12-11T15:05:00.200000Z",
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "claim-after-anchor"
+  },
+  {
+   "description": "the claimed signing time is 4 minutes after the anchor",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "PASS",
+     "n1p.commitment": "PASS",
+     "n1p.evidence_time": "PASS",
+     "n1p.inclusion": "PASS",
+     "n1p.package": "PASS",
+     "n1p.topic_key": "PASS"
+    },
+    "codes": {},
+    "evidence_time": "2026-12-11T14:55:00.200000Z",
+    "key_established_by": "hedera"
+   },
+   "input": {
+    "claimed_signing_time": "2026-12-11T14:59:00.200000Z",
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/v2-leaf2.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "claim-within-skew"
+  },
+  {
+   "description": "malformed package: malformed-extra-field",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "FAIL",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.malformed"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/malformed-extra-field.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "malformed-extra-field"
+  },
+  {
+   "description": "malformed package: malformed-salt-padded",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "FAIL",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.malformed"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/malformed-salt-padded.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "malformed-salt-padded"
+  },
+  {
+   "description": "malformed package: malformed-salt-noncanonical",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "FAIL",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.malformed"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/malformed-salt-noncanonical.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "malformed-salt-noncanonical"
+  },
+  {
+   "description": "malformed package: malformed-salt-base64",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "FAIL",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.malformed"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/malformed-salt-base64.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "malformed-salt-base64"
+  },
+  {
+   "description": "malformed package: malformed-float-size",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "FAIL",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.malformed"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/malformed-float-size.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "malformed-float-size"
+  },
+  {
+   "description": "malformed package: malformed-index-range",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "FAIL",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.malformed"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/malformed-index-range.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "malformed-index-range"
+  },
+  {
+   "description": "malformed package: malformed-duplicate-key",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "FAIL",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.malformed"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/malformed-duplicate-key.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "malformed-duplicate-key"
+  },
+  {
+   "description": "malformed package: malformed-not-json",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "FAIL",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.malformed"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/malformed-not-json.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "malformed-not-json"
+  },
+  {
+   "description": "unsupported package: unsupported-version",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "UNSUPPORTED",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.unsupported_format"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/unsupported-version.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "unsupported-version"
+  },
+  {
+   "description": "unsupported package: unsupported-historical-evidence",
+   "expected": {
+    "checks": {
+     "n1p.anchor": "NOT_CHECKED",
+     "n1p.commitment": "NOT_CHECKED",
+     "n1p.evidence_time": "NOT_CHECKED",
+     "n1p.inclusion": "NOT_CHECKED",
+     "n1p.package": "UNSUPPORTED",
+     "n1p.topic_key": "NOT_CHECKED"
+    },
+    "codes": {
+     "n1p.package": "n1p.package.unsupported_format"
+    },
+    "evidence_time": null,
+    "key_established_by": null
+   },
+   "input": {
+    "claimed_signing_time": null,
+    "now": "2026-12-12T12:00:00Z",
+    "online": true,
+    "package": "packages/unsupported-historical-evidence.json",
+    "recordings": "recordings/base.json",
+    "store": "stores/store-2.bin",
+    "trust": "trust/base-TEST-ONLY.json"
+   },
+   "name": "unsupported-historical-evidence"
+  }
+ ]
+}

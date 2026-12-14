@@ -27,7 +27,7 @@ classifiers = [
 ]
 dependencies = [
     "c2pa-python==0.37.12",
-    "cryptography>=48,<51",
+    "cryptography>=48,<52",
 ]
 
 [project.optional-dependencies]

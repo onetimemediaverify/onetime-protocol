@@ -35,7 +35,7 @@ dev = [
     "pytest==9.2.0",
     "ruff==0.17.7",
     "mypy==2.4.1",
-    "cbor2==6.1.5",
+    "cbor2==6.3.0",
 ]
 
 [project.scripts]

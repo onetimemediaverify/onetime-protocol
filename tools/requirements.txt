@@ -1,5 +1,5 @@
 # Development-only dependencies of tools/generate_test_vectors.py (never of the verifier).
 c2pa-python==0.37.12   # loads c2pa-rs 0.91; the embeddable functions are bound with ctypes
 cryptography==50.0.1   # ES256, ML-DSA-65, X.509
-cbor2==6.1.5           # decoding COSE/CBOR while editing vectors
+cbor2==6.3.0           # decoding COSE/CBOR while editing vectors
 Pillow==13.0.0         # the synthetic JPEG, PNG and Motion-JPEG frames
